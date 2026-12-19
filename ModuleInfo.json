@@ -1,0 +1,19 @@
+{
+  "Name": "SMG2 Guppy",
+  "Author": "gaimerI17, LinkMaster2031",
+  "Description": "quh",
+  "SupportedGames": [
+    "SB4E"
+  ],
+  "ModuleData": [
+    {
+      "NameObjFactory": [
+        {
+          "Name": "Syati",
+          "Function": "createExtActor<Syati>",
+          "Include": "SyatiObject.h"
+        }
+      ]
+    }
+  ]
+}
