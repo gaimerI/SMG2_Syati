@@ -1,5 +1,5 @@
-#include "..\include\SyatiObject.h"
-#include "..\include\PrizeRing.h"
+#include "SyatiObject.h"
+#include "PrizeRing.h"
 #include "Game/Map/StartCountdownLayout.h"
 #include "Game/Util/JMapUtil.h"
 
