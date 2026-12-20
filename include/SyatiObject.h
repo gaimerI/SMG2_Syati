@@ -1,11 +1,11 @@
 #pragma once
 
+#include "Game/Map/StartCountdownLayout.h"
 #include "syati.h"
 
 class ActorCameraInfo;
 class LiveActorGroup;
 class PlayerPoseSetterInWater;
-class RaceManagerLayout;
 class TalkMessageCtrl;
 struct JointControllerInfo;
 
@@ -69,7 +69,7 @@ public:
   /* 0xD8 */ TPos3f mBalloonFollowMtx;
   /* 0x108 */ JointControlDelegator<Syati> *mJointControlDelegator;
   /* 0x10C */ TMtx34f _10C;
-  /* 0x13C */ RaceManagerLayout *mRaceManagerLayout;
+  /* 0x13C */ StartCountdownLayout *mRaceManagerLayout;
   /* 0x140 */ LiveActorGroup *mPrizeRingGroup;
   /* 0x144 */ s32 mNumRings;
   /* 0x148 */ s32 mStarSpawnType;
@@ -77,6 +77,7 @@ public:
   /* 0x150 */ s32 mPrizeRingLife;
   /* 0x154 */ s32 mPrizeRingCount;
   /* 0x158 */ s32 mCurrentRailPointNo;
+  s32 mStarId;
 };
 
 class PlayerPoseSetterInWater {

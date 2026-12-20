@@ -1,8 +1,13 @@
-#include "..\include\SyatiObject.h"
-#include "..\include\PrizeRing.h"
-#include "..\include\RaceManagerLayout.h"
+#include "SyatiObject.h"
+#include "PrizeRing.h"
+#include "Game/Map/StartCountdownLayout.h"
+#include "Game/Util/JMapUtil.h"
 
 #define GET_NERVE(cls, nerve) (&Nrv##cls::nerve::sInstance)
+
+extern "C" {
+void __kAutoMap_800542c0(LiveActor *, s32, f32 *);
+}
 
 namespace {
 const char *cBckForRipple[] = {"WaitReverse", "Talk",    "StartWait",
@@ -51,7 +56,7 @@ Syati::Syati(const char *pName)
       mPlayerPoseSetterInWater(), mBlinkTimer(0xF0), mJointControlDelegator(),
       mRaceManagerLayout(), mPrizeRingGroup(), mNumRings(5), mStarSpawnType(-1),
       mSwimMode(-1), mPrizeRingLife(-1), mPrizeRingCount(),
-      mCurrentRailPointNo(-1) {
+      mCurrentRailPointNo(-1), mStarId(-1) {
   _8C.set(0.0f, 0.0f, 0.0f, 1.0f);
   mMarioMoveLocalOffsetVec.zero();
   mBalloonFollowMtx.identity();
@@ -71,11 +76,13 @@ void Syati::init(const JMapInfoIter &rIter) {
 
   if (MR::isEqualString(pObjectName, "Syati")) {
     initRings(rIter);
-    MR::declarePowerStar(this);
+    MR::getJMapInfoArg4NoInit(rIter, &mStarId);
+    if (mStarId > 0)
+      MR::declarePowerStar(this, mStarId);
     initRailRider(rIter);
     MR::moveCoordAndTransToRailPoint(this, 0);
-    mRaceManagerLayout = new RaceManagerLayout("レース管理用レイアウト");
-    mRaceManagerLayout->initWithoutIter();
+    mRaceManagerLayout = new StartCountdownLayout();
+    mRaceManagerLayout->init(rIter);
   }
 
   initTalking(rIter);
@@ -166,8 +173,6 @@ void Syati::exeWaitBlank() {
   }
 }
 
-#pragma push
-#pragma global_optimizer off
 void PlayerPoseSetterInWater::update() {
   _1C++;
   _1C = (_1C + 90) % 90;
@@ -201,7 +206,6 @@ void PlayerPoseSetterInWater::update() {
   MR::makeMtxUpFrontPos(&baseMtx, forward, *MR::getPlayerGravity(), pos);
   MR::setPlayerBaseMtx(baseMtx);
 }
-#pragma pop
 
 void Syati::exeFadeinBeforeTalk() {
   if (MR::isFirstStep(this)) {
@@ -210,11 +214,12 @@ void Syati::exeFadeinBeforeTalk() {
     MR::startBck(this, "Talk", nullptr);
     MR::startBtk(this, "Talk");
 
-    if (isNerve(GET_NERVE(Syati, SyatiFadeinRetryEvent)) &&
-        MR::isEqualStageName("OceanPhantomCaveGalaxy") &&
-        !MR::isPlayingStageBgmName("STM_GALAXY_05")) {
-      MR::stopStageBGM(0x3C);
-    }
+    // tf would this be used for
+    // if (isNerve(GET_NERVE(Syati, SyatiFadeinRetryEvent)) &&
+    //     MR::isEqualStageName("OceanPhantomCaveGalaxy") &&
+    //     !MR::isPlayingStageBgmName("STM_GALAXY_05")) {
+    //   MR::stopStageBGM(0x3C);
+    // }
   }
 
   mPlayerPoseSetterInWater->update();
@@ -268,9 +273,6 @@ void Syati::exeCountDown() {
   if (MR::isFirstStep(this)) {
     MR::startBck(this, "Swim", nullptr);
     mRaceManagerLayout->appear();
-    mRaceManagerLayout->playCountAndGo();
-    mRaceManagerLayout->hideRecordPane();
-    mRaceManagerLayout->hideBestRecordPane();
   }
 
   if (getNerveStep() % 0x3C == 0) {
@@ -281,7 +283,7 @@ void Syati::exeCountDown() {
   updateSwimCommon();
   mPlayerPoseSetterInWater->update();
 
-  if (!mRaceManagerLayout->isPlayCountAnim()) {
+  if (mRaceManagerLayout->isStart()) {
     MR::endDemo(this, "開始デモ");
     MR::endMultiActorCamera(this, mActorCameraInfo, "開始デモ", true, 0);
     MR::startSystemSE("SE_SY_RACE_START", -1, -1);
@@ -329,7 +331,8 @@ void Syati::exeWaitStarAppeared() {
 
     TVec3f starPosition;
     MR::copyJointPos(this, "Head", &starPosition);
-    MR::requestAppearPowerStar(this, mStarSpawnType, starPosition);
+    if (mStarId > 0)
+      MR::requestAppearPowerStar(this, mStarId, starPosition);
   }
 
   if (MR::isGreaterStep(this, 1) && MR::isStageStatePowerStarAppeared()) {
@@ -505,8 +508,8 @@ void Syati::initTalking(const JMapInfoIter &rIter) {
 }
 
 void Syati::updateSwimCommon() {
-  s32 speed = -1;
-  MR::getRailPointArg1NoInit(this, MR::getCurrentRailPointNo(this), &speed);
+  f32 speed = -1;
+  __kAutoMap_800542c0(this, MR::getCurrentRailPointNo(this), &speed);
 
   if (5000.0f <= MR::calcDistanceToPlayer(mTranslation)) {
     speed = 3;
@@ -515,8 +518,7 @@ void Syati::updateSwimCommon() {
   MR::moveCoordAndFollowTrans(this, static_cast<f32>(speed));
   updatePoseByRail();
 
-  if (!MR::isDead(mRaceManagerLayout) &&
-      !mRaceManagerLayout->isPlayCountAndGoAnim()) {
+  if (!MR::isDead(mRaceManagerLayout) && !mRaceManagerLayout->isStart()) {
     mRaceManagerLayout->kill();
   }
 
