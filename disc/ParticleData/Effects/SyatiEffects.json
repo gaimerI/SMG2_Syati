@@ -1,0 +1,275 @@
+[
+    {
+        "GroupName": "Syati",
+        "UniqueName": "Ripple",
+        "EffectName": [
+            "RippleLoop"
+        ],
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 2.2,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "AFTER_INDIRECT",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "AnimName": [
+            "Swim",
+            "Turn",
+            "TurnReverse"
+        ],
+        "UniqueName": "BubbleTail",
+        "EffectName": [
+            "SyatiSwimTailBubble"
+        ],
+        "JointName": "Spin2",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "AnimName": [
+            "Swim",
+            "Turn",
+            "TurnReverse"
+        ],
+        "UniqueName": "BubbleFinL",
+        "EffectName": [
+            "SyatiSwimFinBubbleL"
+        ],
+        "JointName": "LeftFin",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "AnimName": [
+            "Swim",
+            "Turn",
+            "TurnReverse"
+        ],
+        "UniqueName": "BubbleFinR",
+        "EffectName": [
+            "SyatiSwimFinBubbleR"
+        ],
+        "JointName": "RightFin",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "UniqueName": "Turn",
+        "EffectName": [
+            "SyatiSwimTurnBubble"
+        ],
+        "JointName": "BindPos",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "AnimName": [
+            "Screw"
+        ],
+        "UniqueName": "Screw",
+        "EffectName": [
+            "SyatiSwimScrewBubble"
+        ],
+        "JointName": "Spin2",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "AnimName": [
+            "Screw"
+        ],
+        "UniqueName": "ScrewFinL",
+        "EffectName": [
+            "SyatiSwimScrewFinBubble"
+        ],
+        "JointName": "LeftFin",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "AnimName": [
+            "Screw"
+        ],
+        "UniqueName": "ScrewFinR",
+        "EffectName": [
+            "SyatiSwimScrewFinBubble"
+        ],
+        "JointName": "RightFin",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "3D",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "UniqueName": "TurnSplash",
+        "EffectName": [
+            "SyatiSwimTurnSplash"
+        ],
+        "JointName": "Spine",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "AFTER_INDIRECT",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "AnimName": [
+            "Delight"
+        ],
+        "UniqueName": "SurfaceSplashL",
+        "EffectName": [
+            "SyatiSurfaceSplash"
+        ],
+        "JointName": "LeftFin",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "AFTER_INDIRECT",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T",
+            "R"
+        ]
+    },
+    {
+        "GroupName": "Syati",
+        "AnimName": [
+            "Delight"
+        ],
+        "UniqueName": "SurfaceSplashR",
+        "EffectName": [
+            "SyatiSurfaceSplash"
+        ],
+        "JointName": "RightFin",
+        "OffsetX": 0.0,
+        "OffsetY": 0.0,
+        "OffsetZ": 0.0,
+        "ScaleValue": 1.0,
+        "RateValue": 1.0,
+        "LightAffectValue": 0.0,
+        "DrawOrder": "AFTER_INDIRECT",
+        "Affect": [
+            "T",
+            "R"
+        ],
+        "Follow": [
+            "T",
+            "R"
+        ]
+    }
+]

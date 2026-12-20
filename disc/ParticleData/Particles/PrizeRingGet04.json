@@ -1,0 +1,209 @@
+{
+    "dynamicsBlock": {
+        "VolumeType": 5,
+        "FixedDensity": false,
+        "FixedInterval": false,
+        "InheritScale": false,
+        "FollowEmitter": false,
+        "FollowEmitterChild": false,
+        "Unknown": "00200000",
+        "EmitterScaleX": 1.0,
+        "EmitterScaleY": 1.0,
+        "EmitterScaleZ": 1.0,
+        "EmitterTranslationX": 0.0,
+        "EmitterTranslationY": 0.0,
+        "EmitterTranslationZ": 0.0,
+        "EmitterDirectionX": 0.0,
+        "EmitterDirectionY": 32767.0,
+        "EmitterDirectionZ": 0.0,
+        "InitialVelocityOmni": 15.0,
+        "InitialVelocityAxis": 0.0,
+        "InitialVelocityRandom": 1.0,
+        "InitialVelocityDirection": 0.0,
+        "Spread": 0.0,
+        "InitialVelocityRatio": 0.3499999940395355,
+        "Rate": 2.0,
+        "RateRandom": 0.0,
+        "LifetimeRandom": 0.5,
+        "VolumeSweep": 1.0,
+        "VolumeMinimumRadius": 1.0,
+        "AirResistance": 0.9949999451637268,
+        "MomentRandom": 0.14999999105930328,
+        "EmitterRotationXDeg": 90,
+        "EmitterRotationYDeg": 0,
+        "EmitterRotationZDeg": 0,
+        "MaxFrame": 8,
+        "StartFrame": 0,
+        "Lifetime": 40,
+        "VolumeSize": 100,
+        "DivisionNumber": 5,
+        "RateStep": 0
+    },
+    "baseShape": {
+        "ShapeType": 2,
+        "DirectionType": 0,
+        "RotationType": 0,
+        "PlaneType": 0,
+        "FlagsUnk11": true,
+        "IsGlobalColorAnimation": false,
+        "FlagsUnk13": false,
+        "IsGlobalTextureAnimation": false,
+        "ColorInSelect": 3,
+        "AlphaInSelect": 0,
+        "IsEnableProjection": false,
+        "IsDrawForwardAhead": false,
+        "IsDrawPrintAhead": false,
+        "FlagsUnk23": true,
+        "IsEnableTexScrollAnim": false,
+        "DoubleTilingS": false,
+        "DoubleTilingT": false,
+        "IsNoDrawParent": false,
+        "IsNoDrawChild": false,
+        "BaseSizeX": 3.0,
+        "BaseSizeY": 3.0,
+        "BlendMode": 1,
+        "SourceFactor": 6,
+        "DestinationFactor": 7,
+        "BlendModeFlagsUnk10": true,
+        "BlendModeFlagsUnk14": true,
+        "AlphaCompareType0": 7,
+        "AlphaOperator": 0,
+        "AlphaCompareType1": 7,
+        "AlphaReference0": 0,
+        "AlphaReference1": 0,
+        "DepthTest": true,
+        "DepthCompareType": 2,
+        "DepthWrite": false,
+        "ZModeFlagsUnk5": 1,
+        "IsEnableTexAnim": false,
+        "TexFlagsUnk1": true,
+        "TexCalcIndexType": 1,
+        "TextureIndex": 0,
+        "ColorFlagsUnk0": true,
+        "IsPrimaryColorAnimEnabled": true,
+        "ColorFlagsUnk2": true,
+        "IsEnvironmentColorAnimEnabled": true,
+        "ColorCalcIndexType": 1,
+        "ColorAnimationMaxFrame": 11,
+        "PrimaryColor": "ffff95ff",
+        "EnvironmentColor": "a0ffffff",
+        "AnimationRandom": 255,
+        "ColorLoopOffsetMask": 255,
+        "TextureIndexLoopOffsetMask": 0,
+        "TextureIndexAnimData": [],
+        "EnvironmentColorKeyframes": [
+            {
+                "Frame": 0,
+                "Color": "a0a0ffff"
+            },
+            {
+                "Frame": 1,
+                "Color": "a2c7ffff"
+            },
+            {
+                "Frame": 2,
+                "Color": "ffffa0ff"
+            },
+            {
+                "Frame": 3,
+                "Color": "ffffa0ff"
+            },
+            {
+                "Frame": 4,
+                "Color": "ffa0a0ff"
+            },
+            {
+                "Frame": 5,
+                "Color": "ffa0a0ff"
+            },
+            {
+                "Frame": 6,
+                "Color": "a0ffffff"
+            },
+            {
+                "Frame": 7,
+                "Color": "a0ffffff"
+            },
+            {
+                "Frame": 8,
+                "Color": "a0ffa0ff"
+            },
+            {
+                "Frame": 9,
+                "Color": "a0ffa0ff"
+            },
+            {
+                "Frame": 10,
+                "Color": "ffa0ffff"
+            },
+            {
+                "Frame": 11,
+                "Color": "ffa0ffff"
+            }
+        ],
+        "PrimaryColorKeyframes": [
+            {
+                "Frame": 0,
+                "Color": "ffffffff"
+            },
+            {
+                "Frame": 1,
+                "Color": "ffffc8ff"
+            },
+            {
+                "Frame": 2,
+                "Color": "ffff99ff"
+            },
+            {
+                "Frame": 9,
+                "Color": "ffc880ff"
+            },
+            {
+                "Frame": 10,
+                "Color": "ffffc8ff"
+            },
+            {
+                "Frame": 11,
+                "Color": "ffffffff"
+            }
+        ]
+    },
+    "extraShape": {
+        "IsEnableScale": true,
+        "IsDiffXY": false,
+        "FlagsUnk2": false,
+        "FlagsUnk3": false,
+        "ScaleAnimTypeX": 0,
+        "ScaleAnimTypeY": 0,
+        "PivotX": 1,
+        "PivotY": 1,
+        "IsEnableAlpha": true,
+        "IsEnableSinWave": false,
+        "IsEnableRotate": true,
+        "ScaleInTiming": 0.0,
+        "ScaleOutTiming": 0.3391000032424927,
+        "ScaleInValueX": 1.0,
+        "ScaleOutValueX": 0.09999999403953552,
+        "ScaleInValueY": 1.0,
+        "ScaleOutValueY": 0.09999999403953552,
+        "ScaleOutRandom": 0.5,
+        "ScaleAnimationXMaxFrame": 30,
+        "ScaleAnimationYMaxFrame": 30,
+        "AlphaInTiming": 0.0,
+        "AlphaOutTiming": 0.9246000051498413,
+        "AlphaInValue": 0.0,
+        "AlphaBaseValue": 1.0,
+        "AlphaOutValue": 0.0,
+        "AlphaWaveFrequency": 0.0,
+        "AlphaWaveRandom": 0.0,
+        "AlphaWaveAmplitude": 0.0,
+        "RotateAngle": 0.0,
+        "RotateAngleRandom": 0.0,
+        "RotateSpeed": 327.67999267578125,
+        "RotateSpeedRandom": 0.0,
+        "RotateDirection": 0.0
+    },
+    "textures": [
+        "mr_kirakira00_ia"
+    ]
+}
